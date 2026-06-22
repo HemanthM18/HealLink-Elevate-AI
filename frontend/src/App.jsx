@@ -2,6 +2,9 @@ import { useState } from "react";
 import axios from "axios";
 import "./App.css";
 
+const API_URL =
+  "https://heallink-elevate-ai.onrender.com";
+
 function App() {
   const [symptoms, setSymptoms] = useState("");
   const [result, setResult] = useState(null);
@@ -13,7 +16,7 @@ function App() {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:3000/api/health/analyze",
+        `${API_URL}/api/health/analyze`,
         {
           symptoms,
         }
@@ -44,7 +47,7 @@ function App() {
   const fetchHistory = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:3000/api/health/history"
+        `${API_URL}/api/health/history`
       );
 
       setHistory(res.data);
